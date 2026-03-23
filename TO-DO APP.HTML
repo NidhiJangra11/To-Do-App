@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .app {
+      width: 300px;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .input-box {
+      display: flex;
+      margin-top: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid gray;
+    }
+
+    button {
+      margin-left: 5px;
+      padding: 10px;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      margin-top: 15px;
+      padding: 0;
+    }
+
+    li {
+      list-style: none;
+      padding: 10px;
+      background: #f9f9f9;
+      margin: 5px 0;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <h2>My Tasks 📝</h2>
+
+    <div class="input-box">
+      <input type="text" id="task" placeholder="Add task">
+      <button onclick="addTask()">+</button>
+    </div>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let task = document.getElementById("task").value;
+
+      if (task === "") return;
+
+      let li = document.createElement("li");
+      li.innerHTML = task + " ❌";
+
+      li.onclick = function() {
+        li.style.textDecoration = "line-through";
+      }
+
+      document.getElementById("list").appendChild(li);
+
+      document.getElementById("task").value = "";
+    }
+  </script>
+
+</body>
+</html>
